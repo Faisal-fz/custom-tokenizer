@@ -1,15 +1,14 @@
 # SimpleTokenizer
 
-A minimal JavaScript tokenizer implementation that learns its vocabulary from a fixed text corpus (`corpus.txt`) and supports both **encode** (text → token IDs) and **decode** (token IDs → text) operations.  
-Built to demonstrate basic tokenization processing without using any external libraries.
-
+A minimal JavaScript tokenizer that learns its vocabulary from a given text file (corpus.txt) and supports both encoding (text → token IDs) and decoding (token IDs → text).
+Perfect for understanding the basics of tokenization without relying on external libraries.
 ---
 
 ## 📂 Project Structure
 .
-├── corpus.txt # Training text for building vocabulary
-├── token.js # Main tokenizer implementation & CLI script
-├── vocab.json # Auto-generated vocabulary from corpus.txt
+├── corpus.txt      # Source text used to build the vocabulary
+├── token.js        # Main tokenizer logic & CLI tool
+├── vocab.json      # Auto-generated vocabulary mapping
 ├── package.json
 └── README.md
 
@@ -17,23 +16,23 @@ Built to demonstrate basic tokenization processing without using any external li
 
 ## ⚙️ How It Works
 
-1. Reads all text from `corpus.txt`.
-2. Tokenizes words by splitting on spaces.
-3. Assigns each **unique word** a numerical token ID.
-4. Saves this mapping in `vocab.json`.
+1. Read Corpus – Loads all the text from corpus.txt.
+2. Tokenize Words – Splits the text into words by spaces.
+3. Build Vocabulary – Assigns each unique word a unique token ID.
+4. Save Mapping – Stores the word–ID mapping in vocab.json.
 5. Uses the fixed vocabulary for:
-   - **Encoding:** Converting text into an array of token IDs (`-1` for unknown words).
-   - **Decoding:** Converting token IDs back into words (`<UNK>` for unknown IDs).
-6. If word `-1` we can add it to the corpus and then map it for new use case or for future case.
+   - **Encode:** Converts words into token IDs. Unknown words are given the ID -1..
+   - **Decode:** Converts token IDs back into words. Unknown IDs become <UNK>.
+6. **Extend Vocabulary-**If -1 appears during encoding, you can add that word to the corpus for future use.
 
 ---
 
-## 📦 Installation
+## 🚀 Getting Started
 
 ```bash
 # Clone or download this repo
-Use command `git clone`
-`cd your-folder-name`
+git clone <your-repo-url>
+cd <your-folder-name>
 
 # Install dependencies (none needed for core functionality)
 npm install
